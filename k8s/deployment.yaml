@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: ms-chao-jchuquilla
-          image: jchuquilla/ms-chao-jchuquilla:latest
+          image: IMAGE_TAG #Provisto por el workflow de GitHub Actions
           env:
             - name: APP_ENV
               valueFrom:

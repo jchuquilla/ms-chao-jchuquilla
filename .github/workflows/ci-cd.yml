@@ -56,7 +56,12 @@ jobs:
           insecure_skip_tls_verify: true
 
       - name: Apply Kubernetes manifests
-        run: oc apply -f k8s/
+        run: |
+          sed -i "s|IMAGE_TAG|${IMAGE}|g" k8s/deployment.yaml
+          for manifest in k8s/*.yaml; do
+            echo "Applying ${manifest}"
+            oc apply --namespace="${OPENSHIFT_NAMESPACE}" -f "${manifest}"
+          done
 
       - name: Deploy run-specific Docker Hub image
         run: |
