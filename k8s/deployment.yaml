@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: ms-chao-jchuquilla
-          image: jchuquilla/ms-chao-jchuquilla:49453033563
+          image: jchuquilla/ms-chao-jchuquilla:latest
           env:
             - name: APP_ENV
               valueFrom:
