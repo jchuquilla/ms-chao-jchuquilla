@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-chao-jchuquilla
+  namespace: vm-alumno-13
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ms-chao-jchuquilla
+  template:
+    metadata:
+      labels:
+        app: ms-chao-jchuquilla
+    spec:
+      containers:
+        - name: ms-chao-jchuquilla
+          image: jchuquilla/ms-chao-jchuquilla:49453033563
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1G"
+            limits:
+              cpu: "1000m"
+              memory: "2G"
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
