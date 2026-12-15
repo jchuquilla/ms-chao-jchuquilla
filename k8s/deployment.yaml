@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: ms-chao-jchuquilla
   namespace: jchuquilla-dev
+  labels:
+    app.kubernetes.io/part-of: proyecto-final
 spec:
   selector:
     matchLabels:
@@ -11,6 +13,7 @@ spec:
     metadata:
       labels:
         app: ms-chao-jchuquilla
+        app.kubernetes.io/part-of: proyecto-final
     spec:
       containers:
         - name: ms-chao-jchuquilla
