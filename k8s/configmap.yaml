@@ -2,6 +2,6 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: ms-chao-jchuquilla-config
-  namespace: vm-alumno-13
+  namespace: jchuquilla-dev
 data:
   APP_ENV: "Desarrollo"

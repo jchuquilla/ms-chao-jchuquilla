@@ -2,9 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ms-chao-jchuquilla
-  namespace: vm-alumno-13
+  namespace: jchuquilla-dev
 spec:
-  replicas: 3
   selector:
     matchLabels:
       app: ms-chao-jchuquilla
@@ -26,11 +25,11 @@ spec:
             - containerPort: 8080
           resources:
             requests:
-              cpu: "500m"
-              memory: "1G"
+              cpu: "50m"
+              memory: "64Mi"
             limits:
-              cpu: "1000m"
-              memory: "2G"
+              cpu: "200m"
+              memory: "128Mi"
           livenessProbe:
             httpGet:
               path: /live
