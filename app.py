@@ -1,4 +1,5 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
 from urllib.parse import urlsplit
 
 
@@ -7,7 +8,8 @@ class RequestHandler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
 
         if path == "/chao":
-            self.respond("Chao", 200)
+            app_env = os.getenv("APP_ENV", "Sin definir")
+            self.respond(f"Chao {app_env}", 200)
         elif path == "/live":
             self.respond("OK", 200)
         else:

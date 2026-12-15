@@ -16,6 +16,12 @@ spec:
       containers:
         - name: ms-chao-jchuquilla
           image: jchuquilla/ms-chao-jchuquilla:49453033563
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: ms-chao-jchuquilla-config
+                  key: APP_ENV
           ports:
             - containerPort: 8080
           resources:
